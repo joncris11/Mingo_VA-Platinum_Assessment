@@ -1,10 +1,8 @@
-import './App.css';
+import Pokedex from "./pages/Pokedex";
 
 function App() {
   return (
-    <div>
-      Start here
-    </div>
+    <Pokedex/>
   );
 }
 

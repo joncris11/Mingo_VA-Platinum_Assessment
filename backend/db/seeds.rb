@@ -132,14 +132,19 @@ pokemons_data = [
 ]
 
 pokemons_data.each do |data|
-  element_name = data[:type].split("/").first
-  element = Element.find_by(name: element_name)
   pokemon = Pokemon.find_or_create_by!(
     name: data[:name],
     image_url: data[:image_url],
-    element: element,
     hp: data[:hp]
   )
+
+  # Assign multiple elements
+  data[:type].split("/").each do |type_name|
+    element = Element.find_by(name: type_name)
+    pokemon.elements << element unless pokemon.elements.include?(element)
+  end
+
+  # Assign abilities
   data[:abilities].each do |ability_data|
     Ability.find_or_create_by!(
       name: ability_data[:name],
